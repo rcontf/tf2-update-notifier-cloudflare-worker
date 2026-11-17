@@ -1,7 +1,7 @@
 import { env } from "cloudflare:workers";
 import { getLatestPatchNotes } from "./notes";
 
-const STEAM_API_URL = "https://api.steampowered.com/ISteamApps/UpToDateCheck/v1/?appid=440";
+const STEAM_API_URL = "https://api.steampowered.com/ISteamApps/UpToDateCheck/v1?appid=440";
 
 const headers = new Headers();
 headers.append("Content-Type", "application/json");
@@ -10,9 +10,9 @@ const discordWebhookUrl = `${env.DISCORD_WEBHOOK_1}?with_components=true`;
 
 export default {
 	async fetch(_, _1, ctx): Promise<Response> {
-		const hasupdate = await testForUpdate(ctx)
+		const hasupdate = await testForUpdate(ctx);
 
-		return new Response(JSON.stringify({ update: hasupdate }), { headers })
+		return Response.json({ update: hasupdate }, { headers });
 	},
 	async scheduled(_, _1, ctx) {
 		await testForUpdate(ctx);
@@ -38,7 +38,7 @@ async function sendWebhook() {
 				type: 17,
 				accent_color: 13595446,
 				components: [
-					{ type: 10, content: `**[${notes?.title}](${notes?.link})**` },
+					{ type: 10, content: `# [${notes?.title}](${notes?.link})` },
 					{ type: 14, spacing: 1, divider: true },
 					{ type: 10, content: (notes?.markdown ?? "New TF2 Update").length > 3997 ? `${notes?.markdown.substring(0, 3997)}...` : notes?.markdown }
 				]
@@ -60,7 +60,7 @@ async function sendWebhook() {
 async function testForUpdate(ctx: ExecutionContext) {
 	const constKvVersion = await env.TF2_UPDATE.get("VERSION") ?? '0';
 
-	const resFromTf2Api = await fetch(`${STEAM_API_URL}&version=${constKvVersion}`, { headers })
+	const resFromTf2Api = await fetch(`${STEAM_API_URL}&version=${constKvVersion}`, { headers });
 
 	// If no response from steam, treat this as no new updates
 	if (!resFromTf2Api.ok) {
@@ -68,7 +68,7 @@ async function testForUpdate(ctx: ExecutionContext) {
 		return false;
 	}
 
-	const { response } = (await resFromTf2Api.json()) as any
+	const { response } = (await resFromTf2Api.json()) as any;
 
 	const isNewUpdate = response.up_to_date;
 
@@ -78,8 +78,8 @@ async function testForUpdate(ctx: ExecutionContext) {
 			sendWebhook()
 		]));
 
-		return true
+		return true;
 	}
 
-	return false
+	return false;
 }
