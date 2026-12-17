@@ -3,10 +3,8 @@ import { bindings, defineConfig, triggers } from "cf/config";
 export default defineConfig({
 	worker: {
 		name: "tf2-update-scraper",
-		compatibilityDate: "2026-04-25",
-		compatibilityFlags: [
-			"nodejs_compat",
-		],
+		compatibilityDate: "2026-12-17",
+		compatibilityFlags: ["nodejs_compat"],
 		entrypoint: "src/index.ts",
 		observability: {
 			enabled: false,
