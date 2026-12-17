@@ -13,11 +13,12 @@ For all limits and quotas, retrieve from the product's `/platform/limits/` page.
 
 | Command | Purpose |
 |---------|---------|
-| `npx wrangler dev` | Local development |
-| `npx wrangler deploy` | Deploy to Cloudflare |
-| `npx wrangler types` | Generate TypeScript types |
+| `npm run dev` | Local development (`cf dev`) |
+| `npm run build` | Build the Worker (`cf build`) |
+| `npm run deploy` | Deploy to Cloudflare (`cf deploy`) |
+| `npm run cf-typegen` | Generate TypeScript types (`cf workers types`) |
 
-Run `wrangler types` after changing bindings in wrangler.jsonc.
+Run `npm run cf-typegen` after changing bindings in `cloudflare.config.ts`.
 
 ## Node.js Compatibility
 

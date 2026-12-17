@@ -2,20 +2,23 @@
 	"name": "tf2-update-scraper",
 	"version": "1.0.0",
 	"private": true,
+	"type": "module",
 	"scripts": {
-		"deploy": "wrangler deploy",
-		"dev": "wrangler dev",
-		"start": "wrangler dev",
+		"deploy": "cf deploy",
+		"dev": "cf dev",
+		"start": "cf dev",
+		"build": "cf build",
 		"test": "vitest",
-		"cf-typegen": "wrangler types"
+		"cf-typegen": "cf workers types"
 	},
 	"devDependencies": {
-		"@cloudflare/vitest-plugin": "^1.4.7",
+		"@cloudflare/vite-plugin": "^2.2.0",
+		"@cloudflare/vitest-plugin": "^1.13.0",
 		"@types/node": "^26.6.5",
-		"miniflare": "^4.20260730.0",
+		"cf": "^1.1.0",
 		"typescript": "^7.0.2",
-		"vitest": "~5.0.5",
-		"wrangler": "^4.152.0"
+		"vite": "^8.4.4",
+		"vitest": "~5.0.5"
 	},
 	"dependencies": {
 		"htmlparser2": "^12.0.0",

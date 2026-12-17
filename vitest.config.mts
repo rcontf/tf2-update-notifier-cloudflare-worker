@@ -4,11 +4,21 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
 	plugins: [
 		cloudflareTest({
-			wrangler: {
-				configPath: "./wrangler.jsonc",
+			config: true,
+			miniflare: {
+				bindings: { DISCORD_WEBHOOK_1: "https://example.com/webhook" },
 			},
 		}),
 	],
 
-	test: {},
+	test: {
+		deps: {
+			optimizer: {
+				ssr: {
+					enabled: true,
+					include: ["node-html-markdown"],
+				},
+			},
+		},
+	},
 });
