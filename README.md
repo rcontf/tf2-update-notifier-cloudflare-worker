@@ -17,6 +17,12 @@ Sends a Discord webhook when there is a new TF2 update. This stack can be adjust
 
 ## Getting Started
 
+### Setup
+
+1. Deploy to Cloudflare. The deploy flow will automatically provision required resources and prompt for additional information.
+
+     [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/rcontf/tf2-update-notifier-cloudflare-worker)
+
 Use a current Node.js release supported by [the Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/#requirements).
 
 ```bash
